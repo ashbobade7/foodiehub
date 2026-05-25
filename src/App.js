@@ -3,7 +3,9 @@ import "./style.css";
 
 // Food Card Component
 function FoodCard(props) {
+
   return (
+
     <div className="food-card">
 
       <img src={props.image} alt={props.name} />
@@ -28,7 +30,7 @@ function FoodCard(props) {
 
 function App() {
 
-  // Form States
+  // States
   const [showForm, setShowForm] = useState(false);
 
   const [foodName, setFoodName] = useState("");
@@ -41,8 +43,11 @@ function App() {
 
   const [quantity, setQuantity] = useState("");
 
+  const [orderPlaced, setOrderPlaced] = useState(false);
+
   // Food Data
   const foods = [
+
     {
       name: "Cheese Burger",
       price: 149,
@@ -63,7 +68,7 @@ function App() {
       name: "White Sauce Pasta",
       price: 199,
       image:
-        "https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8d2hpdGUlMjBwYXN0YXxlbnwwfHwwfHx8MA%3D%3D",
+        "https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?q=80&w=1200",
       description: "Creamy Italian white sauce pasta."
     },
 
@@ -79,60 +84,82 @@ function App() {
       name: "Cold Coffee",
       price: 129,
       image:
-        "https://img.magnific.com/premium-photo/plastic-cup-cold-coffee-with-ice-cubes-milk-swirls-top-creating-abstract-design_1308352-46565.jpg?semt=ais_hybrid&w=740&q=80",   
-      description: "Refreshing cold coffee with ice cream.",
+        "https://img.magnific.com/premium-photo/plastic-cup-cold-coffee-with-ice-cubes-milk-swirls-top-creating-abstract-design_1308352-46565.jpg?semt=ais_hybrid&w=740&q=80",
+      description: "Refreshing cold coffee with ice cream."
     }
+
   ];
 
-  // Open Form
+  // Open Order Form
   const handleOrder = (food) => {
+
     setFoodName(food);
+
     setShowForm(true);
+
+    setOrderPlaced(false);
   };
 
   // Submit Order
   const submitOrder = () => {
 
-    const selectedFood = foods.find(
-      (food) => food.name === foodName
-    );
+    if (
+      !customerName ||
+      !place ||
+      !phone ||
+      !quantity
+    ) {
+      alert("Please fill all details.");
+      return;
+    }
 
-    const totalAmount =
-      selectedFood.price * Number(quantity);
+    // Phone validation
+    if (phone.length !== 10) {
+      alert("Phone number must be exactly 10 digits.");
+      return;
+    }
 
-    alert(
-      "🎉 Order Confirmed Successfully!\n\n" +
-      "Customer: " + customerName +
-      "\nFood Item: " + foodName +
-      "\nQuantity: " + quantity +
-      "\nTotal Amount: ₹" + totalAmount +
-      "\nAddress: " + place +
-      "\nPhone: " + phone
-    );
+    setOrderPlaced(true);
 
-    setShowForm(false);
+    // Auto close popup after 3 sec
+    setTimeout(() => {
+
+      setShowForm(false);
+
+      setOrderPlaced(false);
+
+    }, 3000);
 
     setCustomerName("");
+
     setPlace("");
+
     setPhone("");
+
     setQuantity("");
   };
 
   return (
+
     <div>
 
       {/* Navbar */}
       <nav className="navbar">
 
         <h1 className="logo">
-          FoodieHub 
+          FoodieHub 🍔
         </h1>
 
         <ul className="nav-links">
+
           <li><a href="/">Home</a></li>
+
           <li><a href="#menu">Menu</a></li>
+
           <li><a href="#about">About</a></li>
+
           <li><a href="#contact">Contact</a></li>
+
         </ul>
 
       </nav>
@@ -181,7 +208,7 @@ function App() {
       <section className="menu" id="menu">
 
         <h2 className="section-title">
-           Most Popular Dishes
+          Most Popular Dishes
         </h2>
 
         <div className="food-container">
@@ -210,96 +237,164 @@ function App() {
 
           <div className="order-form">
 
-            <h2>Place Your Order 🛒</h2>
+            {!orderPlaced ? (
 
-            <form>
+              <>
 
-              <label>Full Name</label>
+                <h2>Place Your Order 🛒</h2>
 
-              <input
-                type="text"
-                placeholder="Enter your full name"
-                value={customerName}
-                onChange={(e) => setCustomerName(e.target.value)}
-              />
+                <form>
 
-              <label>Delivery Address</label>
+                  <label>Full Name</label>
 
-              <input
-                type="text"
-                placeholder="Enter delivery address"
-                value={place}
-                onChange={(e) => setPlace(e.target.value)}
-              />
+                  <input
+                    type="text"
+                    placeholder="Enter your full name"
+                    value={customerName}
+                    onChange={(e) =>
+                      setCustomerName(e.target.value)
+                    }
+                  />
 
-              <label>Phone Number</label>
+                  <label>Delivery Address</label>
 
-              <input
-                type="tel"
-                placeholder="Enter phone number"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-              />
+                  <input
+                    type="text"
+                    placeholder="Enter delivery address"
+                    value={place}
+                    onChange={(e) =>
+                      setPlace(e.target.value)
+                    }
+                  />
 
-              <label>Select Food Item</label>
+                  <label>Phone Number</label>
 
-              <select
-                value={foodName}
-                onChange={(e) => setFoodName(e.target.value)}
-              >
+                  <input
+                    type="tel"
+                    placeholder="Enter 10-digit phone number"
+                    value={phone}
+                    maxLength="10"
+                    onChange={(e) => {
 
-                {foods.map((food, index) => (
-                  <option key={index} value={food.name}>
-                    {food.name} - ₹{food.price}
-                  </option>
-                ))}
+                      const value = e.target.value;
 
-              </select>
+                      // Allow only numbers
+                      if (/^\d*$/.test(value)) {
+                        setPhone(value);
+                      }
 
-              <label>Quantity</label>
+                    }}
+                  />
 
-              <input
-                type="number"
-                placeholder="Enter quantity"
-                value={quantity}
-                onChange={(e) => setQuantity(e.target.value)}
-              />
+                  <label>Select Food Item</label>
 
-              <div className="total-box">
+                  <select
+                    value={foodName}
+                    onChange={(e) =>
+                      setFoodName(e.target.value)
+                    }
+                  >
 
-                Total Amount: ₹
-                {
-                  quantity
-                  ?
-                  foods.find(
-                    (food) => food.name === foodName
-                  )?.price * quantity
-                  :
-                  0
-                }
+                    {foods.map((food, index) => (
+
+                      <option
+                        key={index}
+                        value={food.name}
+                      >
+                        {food.name} - ₹{food.price}
+                      </option>
+
+                    ))}
+
+                  </select>
+
+                  <label>Quantity</label>
+
+                  <input
+                    type="number"
+                    placeholder="Enter quantity"
+                    value={quantity}
+                    onChange={(e) =>
+                      setQuantity(e.target.value)
+                    }
+                  />
+
+                  <div className="cod-box">
+
+                    💵 Cash on Delivery Available Only
+
+                  </div>
+
+                  <div className="total-box">
+
+                    Total Amount: ₹
+                    {
+                      quantity
+                        ?
+                        foods.find(
+                          (food) =>
+                            food.name === foodName
+                        )?.price * quantity
+                        :
+                        0
+                    }
+
+                  </div>
+
+                  <div className="form-buttons">
+
+                    <button
+                      type="button"
+                      onClick={submitOrder}
+                    >
+                      Place Order
+                    </button>
+
+                    <button
+                      type="button"
+                      className="cancel-btn"
+                      onClick={() =>
+                        setShowForm(false)
+                      }
+                    >
+                      Cancel
+                    </button>
+
+                  </div>
+
+                </form>
+
+              </>
+
+            ) : (
+
+              <div className="success-message">
+
+                <h3>
+                  🎉 Order Placed Successfully!
+                </h3>
+
+                <p>
+                  Your delicious food is being prepared 🍕
+                </p>
+
+                <p>
+                  Payment Method:
+                  {" "}
+                  <strong>
+                    Cash on Delivery
+                  </strong>
+                </p>
+
+                <p>
+                  Estimated Delivery Time:
+                  {" "}
+                  30 mins 🚀
+                </p>
 
               </div>
 
-              <div className="form-buttons">
-
-                <button
-                  type="button"
-                  onClick={submitOrder}
-                >
-                  Confirm Order
-                </button>
-
-                <button
-                  type="button"
-                  className="cancel-btn"
-                  onClick={() => setShowForm(false)}
-                >
-                  Cancel
-                </button>
-
-              </div>
-
-            </form>
+            )}
 
           </div>
 
@@ -337,7 +432,7 @@ function App() {
       <footer>
 
         <p>
-          © 2026 FoodieHub | Made with ❤️ 
+          © 2026 FoodieHub | Made with ❤️
         </p>
 
       </footer>

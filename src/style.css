@@ -5,6 +5,11 @@
   box-sizing: border-box;
 }
 
+/* Smooth Scroll */
+html {
+  scroll-behavior: smooth;
+}
+
 /* Body */
 body {
   font-family: Arial, sans-serif;
@@ -22,13 +27,16 @@ body {
   position: sticky;
   top: 0;
   z-index: 100;
+  box-shadow: 0px 4px 15px rgba(0,0,0,0.15);
 }
 
 .logo {
   color: white;
   font-size: 32px;
+  font-weight: bold;
 }
 
+/* Navbar Links */
 .nav-links {
   display: flex;
   list-style: none;
@@ -250,6 +258,26 @@ button:hover {
   font-size: 15px;
 }
 
+.order-form input:focus,
+.order-form select:focus {
+  outline: none;
+  border: 2px solid #ff6b35;
+}
+
+/* COD Box */
+.cod-box {
+  background-color: #fff3eb;
+  color: #ff6b35;
+  padding: 14px;
+  border-radius: 10px;
+  text-align: center;
+  font-weight: bold;
+  margin-top: 15px;
+  margin-bottom: 15px;
+  border: 2px dashed #ff914d;
+}
+
+/* Total Box */
 .total-box {
   background-color: #fff3eb;
   padding: 12px;
@@ -260,6 +288,7 @@ button:hover {
   text-align: center;
 }
 
+/* Form Buttons */
 .form-buttons {
   display: flex;
   justify-content: space-between;
@@ -268,6 +297,23 @@ button:hover {
 
 .cancel-btn {
   background: gray;
+}
+
+/* Success Message */
+.success-message {
+  text-align: center;
+  padding: 20px;
+}
+
+.success-message h3 {
+  color: #2ecc71;
+  margin-bottom: 15px;
+  font-size: 28px;
+}
+
+.success-message p {
+  font-size: 18px;
+  margin-bottom: 10px;
 }
 
 /* About */
